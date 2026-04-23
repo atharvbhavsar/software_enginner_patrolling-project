@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIRS - Admin Control Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <span class="logo-text">PIRS</span>
+                <span class="logo-icon">⚙️</span>
+            </div>
+            <div class="system-name">Admin Control Center</div>
+        </div>
+        <div class="header-right">
+            <div class="user-welcome">Welcome, Admin User</div>
+            <div class="system-status tooltip">
+                <span class="status-dot"></span>
+                <span class="tooltiptext">System Online</span>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">AU</div>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="nav-section-title">MANAGEMENT</div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="tab-users">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Users Management</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-routes">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Route Management</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-assignment">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Patrol Assignment</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-analytics">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </nav>
+
+            <div class="nav-section-title" style="margin-top: 20px;">SETTINGS</div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item" data-target="tab-settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">System Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-security">
+                    <span class="nav-icon">🔐</span>
+                    <span class="nav-text">Security Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-reports">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-audit">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Audit Logs</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Global Dashboard Stats -->
+            <section class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">38</div>
+                    <div class="stat-label">Active Guards</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Total Routes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Incidents Today</div>
+                </div>
+            </section>
+
+            <!-- TAB 1: USERS MANAGEMENT -->
+            <section id="tab-users" class="tab-pane active">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Manage Guards & Supervisors</h2>
+                        <p class="section-subtitle">Add, edit, or remove system users</p>
+                    </div>
+                </div>
+
+                <div class="controls-bar">
+                    <div class="search-filter-group">
+                        <input type="text" class="search-input" placeholder="Search by name, ID, or email">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active">All Users</button>
+                            <button class="filter-btn">Guards</button>
+                            <button class="filter-btn">Supervisors</button>
+                            <button class="filter-btn">Inactive</button>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-orange" onclick="openModal('addUserModal')">[+ ADD NEW USER]</button>
+                        <button class="btn btn-gray">[↓ EXPORT]</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" title="Select All"></th>
+                                <th>Name</th>
+                                <th>Employee ID</th>
+                                <th>Role</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td class="user-cell">
+                                    <div class="avatar avatar-sm avatar-blue">JK</div>
+                                    John Kumar
+                                </td>
+                                <td>GRD-001</td>
+                                <td>Guard</td>
+                                <td>john.kumar@company.com</td>
+                                <td>+91 9876543210</td>
+                                <td><span class="badge badge-green">✓ Active</span></td>
+                                <td>2024-01-15</td>
+                                <td class="actions-cell">
+                                    <button class="icon-btn" title="Edit">✏️</button>
+                                    <button class="icon-btn" title="Suspend">⏸️</button>
+                                    <button class="icon-btn text-red" title="Delete" onclick="openConfirmModal('John Kumar')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td class="user-cell">
+                                    <div class="avatar avatar-sm avatar-purple">SM</div>
+                                    Sarah Manager
+                                </td>
+                                <td>SUP-001</td>
+                                <td>Supervisor</td>
+                                <td>sarah.mgr@company.com</td>
+                                <td>+91 9876543211</td>
+                                <td><span class="badge badge-green">✓ Active</span></td>
+                                <td>2024-01-10</td>
+                                <td class="actions-cell">
+                                    <button class="icon-btn" title="Edit">✏️</button>
+                                    <button class="icon-btn" title="Suspend">⏸️</button>
+                                    <button class="icon-btn text-red" title="Delete" onclick="openConfirmModal('Sarah Manager')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td class="user-cell">
+                                    <div class="avatar avatar-sm avatar-gray">MW</div>
+                                    Mike Wilson
+                                </td>
+                                <td>GRD-003</td>
+                                <td>Guard</td>
+                                <td>mike.wilson@company.com</td>
+                                <td>+91 9876543212</td>
+                                <td><span class="badge badge-gray">⊘ Inactive</span></td>
+                                <td>2024-02-01</td>
+                                <td class="actions-cell">
+                                    <button class="icon-btn" title="Edit">✏️</button>
+                                    <button class="icon-btn" title="Reactivate">▶️</button>
+                                    <button class="icon-btn text-red" title="Delete" onclick="openConfirmModal('Mike Wilson')">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span class="pagination-info">Showing 1-10 of 45 users</span>
+                    <div class="pagination-controls">
+                        <button class="page-btn" disabled>Previous</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <button class="page-btn">5</button>
+                        <button class="page-btn">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ROUTE MANAGEMENT -->
+            <section id="tab-routes" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Manage Patrol Routes</h2>
+                        <p class="section-subtitle">Create and edit patrol routes with checkpoints</p>
+                    </div>
+                </div>
+
+                <div class="controls-bar">
+                    <input type="text" class="search-input" placeholder="Search routes...">
+                    <div class="action-buttons">
+                        <div class="view-toggle">
+                            <button class="toggle-btn active">List View</button>
+                            <button class="toggle-btn">Map View</button>
+                        </div>
+                        <button class="btn btn-orange" onclick="openModal('editRouteModal')">[+ CREATE NEW ROUTE]</button>
+                    </div>
+                </div>
+
+                <div class="route-grid">
+                    <!-- Route Card 1 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Route A - Building Perimeter</h3>
+                            <span class="badge badge-green">✓ Active</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-detail"><span class="detail-icon">📍</span> 8 checkpoints</div>
+                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 2 hours</div>
+                            <div class="card-detail"><span class="detail-icon">👥</span> 5 guards assigned</div>
+                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: Yesterday</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
+                            <button class="btn-text">🗺️ View Map</button>
+                            <button class="btn-text">👥 Guards</button>
+                            <button class="btn-text text-red" onclick="openConfirmModal('Route A')">🗑️ Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Route Card 2 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Route B - Interior Patrol</h3>
+                            <span class="badge badge-green">✓ Active</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-detail"><span class="detail-icon">📍</span> 6 checkpoints</div>
+                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 1.5 hours</div>
+                            <div class="card-detail"><span class="detail-icon">👥</span> 3 guards assigned</div>
+                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: 2 days ago</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
+                            <button class="btn-text">🗺️ View Map</button>
+                            <button class="btn-text">👥 Guards</button>
+                            <button class="btn-text text-red" onclick="openConfirmModal('Route B')">🗑️ Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Route Card 3 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Route C - Parking Lot Patrol</h3>
+                            <span class="badge badge-gray">⊘ Inactive</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-detail"><span class="detail-icon">📍</span> 5 checkpoints</div>
+                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 1 hour</div>
+                            <div class="card-detail"><span class="detail-icon">👥</span> 0 guards assigned</div>
+                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: 1 week ago</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
+                            <button class="btn-text">🗺️ View Map</button>
+                            <button class="btn-text">👥 Guards</button>
+                            <button class="btn-text text-red" onclick="openConfirmModal('Route C')">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: PATROL ASSIGNMENT -->
+            <section id="tab-assignment" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Assign Patrols to Guards</h2>
+                        <p class="section-subtitle">Schedule guards for specific routes and times</p>
+                    </div>
+                </div>
+
+                <div class="assignment-layout">
+                    <!-- Left: Form -->
+                    <div class="assignment-form card">
+                        <h3>New Assignment</h3>
+                        <div class="form-group">
+                            <label>Select Guard</label>
+                            <select class="form-control">
+                                <option>John Kumar (GRD-001) - Active</option>
+                                <option>Sarah Manager (SUP-001) - Active</option>
+                                <option>Emma Davis (GRD-004) - Break</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Route</label>
+                            <select class="form-control">
+                                <option>Route A - Building Perimeter (8 checkpoints, 2h)</option>
+                                <option>Route B - Interior Patrol (6 checkpoints, 1.5h)</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Select Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Shift Type</label>
+                                <select class="form-control">
+                                    <option>Morning</option>
+                                    <option>Afternoon</option>
+                                    <option>Night</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Time</label>
+                                <input type="time" class="form-control" value="18:00">
+                            </div>
+                            <div class="form-group">
+                                <label>End Time</label>
+                                <input type="time" class="form-control" value="22:00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Special Instructions (Optional)</label>
+                            <textarea class="form-control" rows="3" placeholder="Special instructions..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-orange">ASSIGN PATROL</button>
+                            <button class="btn btn-gray">CANCEL</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Active Assignments Table -->
+                    <div class="active-assignments">
+                        <h3>Active Assignments</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Guard Name</th>
+                                        <th>Route</th>
+                                        <th>Date</th>
+                                        <th>Start</th>
+                                        <th>End</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Kumar</td>
+                                        <td>Route A</td>
+                                        <td>Mar 19, 2024</td>
+                                        <td>6:00 PM</td>
+                                        <td>10:00 PM</td>
+                                        <td><span class="badge badge-green">✓ Active</span></td>
+                                        <td class="actions-cell">
+                                            <button class="icon-btn" title="Edit">✏️</button>
+                                            <button class="icon-btn text-red" title="Cancel">❌</button>
+                                            <button class="icon-btn" title="Details">📋</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Emma Davis</td>
+                                        <td>Route B</td>
+                                        <td>Mar 19, 2024</td>
+                                        <td>2:00 PM</td>
+                                        <td>10:00 PM</td>
+                                        <td><span class="badge badge-orange">Pending</span></td>
+                                        <td class="actions-cell">
+                                            <button class="icon-btn" title="Edit">✏️</button>
+                                            <button class="icon-btn text-red" title="Cancel">❌</button>
+                                            <button class="icon-btn" title="Details">📋</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ANALYTICS -->
+            <section id="tab-analytics" class="tab-pane">
+                <!-- Content will be rendered by admin.js -->
+            </section>
+
+            <!-- TAB 5: SYSTEM SETTINGS -->
+            <section id="tab-settings" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">System Configuration</h2>
+                        <p class="section-subtitle">Manage global preferences and security parameters</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Section A -->
+                    <div class="card settings-card">
+                        <h3>General Settings</h3>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" class="form-control" value="Security Guard Company">
+                        </div>
+                        <div class="form-group">
+                            <label>Company Address</label>
+                            <input type="text" class="form-control" value="123 Main St">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" class="form-control" value="admin@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="tel" class="form-control" value="+91 1234567890">
+                        </div>
+                        <button class="btn btn-blue" onclick="showToast('Settings saved successfully!')">Save Settings</button>
+                    </div>
+
+                    <!-- Section B -->
+                    <div class="card settings-card">
+                        <h3>Patrol Settings</h3>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Default Patrol Duration</label>
+                            <select class="form-control">
+                                <option>1 hour</option>
+                                <option selected>2 hours</option>
+                                <option>4 hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Checkpoint Scan Timeout</label>
+                            <select class="form-control">
+                                <option>2 minutes</option>
+                                <option selected>5 minutes</option>
+                                <option>10 minutes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Alert Notification Tone</label>
+                            <select class="form-control">
+                                <option selected>Alert 1 - Siren</option>
+                                <option>Alert 2 - Beep</option>
+                                <option>Alert 3 - Chime</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="gpsCheck" checked>
+                            <label for="gpsCheck">Enable GPS tracking</label>
+                        </div>
+                        <button class="btn btn-blue" onclick="showToast('Settings saved successfully!')">Save Settings</button>
+                    </div>
+
+                    <!-- Section C -->
+                    <div class="card settings-card">
+                        <h3>Security Settings</h3>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Session Timeout</label>
+                            <select class="form-control">
+                                <option>15 minutes</option>
+                                <option selected>30 minutes</option>
+                                <option>1 hour</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Password Policy</label>
+                            <select class="form-control">
+                                <option>Standard</option>
+                                <option selected>Strong (Alphanumeric + Symbols)</option>
+                                <option>Maximum (12 chars + Rotation)</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="tfaCheck" checked>
+                            <label for="tfaCheck">Enable Two-factor authentication (2FA)</label>
+                        </div>
+                        <div class="form-group">
+                            <label>IP Whitelist</label>
+                            <textarea class="form-control" rows="2">192.168.1.*, 10.0.0.*</textarea>
+                        </div>
+                        <button class="btn btn-blue" onclick="showToast('Settings saved successfully!')">Save Settings</button>
+                    </div>
+
+                    <!-- Section D -->
+                    <div class="card settings-card">
+                        <h3>Alert Settings</h3>
+                        <hr class="divider">
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="panicCheck" checked>
+                            <label for="panicCheck">Panic alert sound</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="missCheck" checked>
+                            <label for="missCheck">Missed checkpoint alert</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="incCheck" checked>
+                            <label for="incCheck">Incident report alert</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="emailCheck" checked>
+                            <label for="emailCheck">Email notifications</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="smsCheck">
+                            <label for="smsCheck">SMS notifications</label>
+                        </div>
+                        <button class="btn btn-blue" style="margin-top:20px;" onclick="showToast('Settings saved successfully!')">Save Settings</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: SECURITY SETTINGS -->
+            <section id="tab-security" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Security Settings</h2>
+                        <p class="section-subtitle">Manage system access and authentication</p>
+                    </div>
+                </div>
+                <div class="settings-grid">
+                    <div class="card settings-card">
+                        <h3>Password Policy</h3>
+                        <div class="form-group checkbox-group"><input type="checkbox" checked> <label>Require numbers</label></div>
+                        <div class="form-group checkbox-group"><input type="checkbox" checked> <label>Require special characters</label></div>
+                        <button class="btn btn-blue" onclick="showToast('Security settings saved')">Save</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: REPORTS -->
+            <section id="tab-reports" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">System Reports</h2>
+                        <p class="section-subtitle">Generate and download historical reports</p>
+                    </div>
+                </div>
+                <div style="padding: 40px; text-align: center; color: #666;">
+                    Reports module is available in the Reports menu. <br><br>
+                    <button class="btn btn-blue" onclick="generatePDFSummary()">Generate PDF Summary Report</button>
+                </div>
+            </section>
+
+            <!-- TAB 8: AUDIT LOGS -->
+            <section id="tab-audit" class="tab-pane">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">System Activity Logs</h2>
+                        <p class="section-subtitle">View all system activities for compliance</p>
+                    </div>
+                </div>
+
+                <div class="controls-bar" style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); flex-wrap: wrap;">
+                    <div class="form-group" style="margin: 0; min-width: 150px;">
+                        <label style="font-size: 12px;">From</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin: 0; min-width: 150px;">
+                        <label style="font-size: 12px;">To</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin: 0; min-width: 200px;">
+                        <label style="font-size: 12px;">User</label>
+                        <select class="form-control">
+                            <option>Select User</option>
+                            <option>Sarah Manager</option>
+                            <option>Admin User</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0; min-width: 200px;">
+                        <label style="font-size: 12px;">Action</label>
+                        <select class="form-control">
+                            <option>All Actions</option>
+                            <option>Login</option>
+                            <option>Create</option>
+                            <option>Edit</option>
+                            <option>Delete</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end; align-self: stretch;">
+                        <button class="btn btn-blue" style="height: 40px; margin-bottom: 2px;">Filter</button>
+                    </div>
+                    <div class="action-buttons" style="margin-left: auto; align-items: flex-end;">
+                        <button class="btn btn-gray">[↓ EXPORT AS PDF]</button>
+                        <button class="btn btn-gray">[↓ EXPORT AS CSV]</button>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 20px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>IP Address</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024-03-19 15:45:30</td>
+                                <td>Sarah Manager</td>
+                                <td><span class="badge" style="background:#E3F2FD; color:#1976D2;">Created User</span></td>
+                                <td>Added new guard "John Kumar" (ID: GRD-001)</td>
+                                <td style="font-family: monospace;">192.168.1.100</td>
+                                <td><span class="text-green">✓ Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>2024-03-19 14:20:11</td>
+                                <td>Admin User</td>
+                                <td><span class="badge" style="background:#FFF3E0; color:#F57C00;">Edited Route</span></td>
+                                <td>Modified "Route B" checkpoints list</td>
+                                <td style="font-family: monospace;">10.0.0.45</td>
+                                <td><span class="text-green">✓ Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>2024-03-19 09:15:00</td>
+                                <td>Emma Davis</td>
+                                <td><span class="badge" style="background:#F5F5F5; color:#616161;">Login Failed</span></td>
+                                <td>Incorrect password attempt (3/3)</td>
+                                <td style="font-family: monospace;">192.168.1.104</td>
+                                <td><span class="text-red">❌ Failed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Add/Edit User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Add New User</h2>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input id="user-name" type="text" class="form-control" placeholder="Enter name">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input id="user-email" type="email" class="form-control" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input id="user-phone" type="tel" class="form-control" placeholder="Enter phone">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="user-role" class="form-control">
+                        <option>Guard</option>
+                        <option>Supervisor</option>
+                        <option>Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Initial Password</label>
+                    <input type="password" class="form-control" placeholder="Password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-gray" onclick="closeModal('addUserModal')">Cancel</button>
+                <button id="btn-create-user" class="btn btn-orange">Create User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Route Modal -->
+    <div id="editRouteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Edit Route</h2>
+            <div class="form-group">
+                <label>Route Name</label>
+                <input id="route-name" type="text" class="form-control" value="Route A - Building Perimeter">
+            </div>
+            <div class="form-group">
+                <label>Expected Duration (Hours)</label>
+                <input id="route-duration" type="number" step="0.5" class="form-control" value="2">
+            </div>
+            <div class="form-group">
+                <label>Checkpoints List</label>
+                <textarea id="route-checkpoints" class="form-control" rows="4">1. Main Gate
+2. North Entrance
+3. Parking Level 1
+4. Generator Room
+5. South Exit</textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-gray" onclick="closeModal('editRouteModal')">Cancel</button>
+                <button class="btn btn-blue" onclick="closeModal('editRouteModal'); showToast('Route saved');">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <h2 class="modal-title text-red">⚠️ Confirm Deletion</h2>
+            <p style="margin: 20px 0; color: #333;">Are you sure you want to delete <strong id="deleteItemName">this item</strong>? This action cannot be undone.</p>
+            <div class="modal-footer" style="justify-content: center; gap: 16px;">
+                <button class="btn btn-gray" onclick="closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-red" onclick="closeModal('confirmModal'); showToast('Item deleted successfully');">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Message</div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

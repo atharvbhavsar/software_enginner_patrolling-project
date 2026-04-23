@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIRS - Patrol & Incident Reporting System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <span class="logo-text">PIRS</span>
+                <span class="logo-icon">🔒</span>
+            </div>
+            <div class="system-name">Patrol & Incident Reporting System</div>
+        </div>
+        <div class="header-right">
+            <div class="user-welcome">Welcome, Sarah Manager</div>
+            <div class="notification-container">
+                <span class="bell-icon">🔔</span>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">SM</div>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="nav-menu">
+                <a href="#" id="nav-dashboard" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" id="nav-livemap" class="nav-item">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Live Map</span>
+                </a>
+                <a href="#" id="nav-alerts" class="nav-item">
+                    <span class="nav-icon">🚨</span>
+                    <span class="nav-text">Alerts</span>
+                </a>
+                <a href="#" id="nav-incidents" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Incidents</span>
+                </a>
+                <a href="#" id="nav-reports" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+                <a href="#" id="nav-settings" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            <!-- DASHBOARD SECTION -->
+            <div id="section-dashboard" class="page-section">
+
+            <!-- SECTION 1: QUICK STATS -->
+            <section class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon-container" style="color: #4CAF50;">
+                        <span class="stat-icon">👮</span>
+                    </div>
+                    <div class="stat-info">
+                        <div id="stat-guards" class="stat-number">12</div>
+                        <div class="stat-label">Guards on Patrol</div>
+                        <div class="stat-subtext">2 on break</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-container" style="color: #2196F3;">
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <div class="stat-info">
+                        <div id="stat-checkpoints" class="stat-number">156</div>
+                        <div class="stat-label">Checkpoints Completed</div>
+                        <div class="stat-subtext">Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-container" style="color: #FF9800;">
+                        <span class="stat-icon">⚠️</span>
+                    </div>
+                    <div class="stat-info">
+                        <div id="stat-incidents" class="stat-number">4</div>
+                        <div class="stat-label">Incidents Reported</div>
+                        <div class="stat-subtext">This shift</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-container" style="color: #F44336;">
+                        <span class="stat-icon">🔔</span>
+                    </div>
+                    <div class="stat-info">
+                        <div id="stat-alerts" class="stat-number">7</div>
+                        <div class="stat-label">Pending Alerts</div>
+                        <div class="stat-subtext">Requires action</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Row: Map & Alerts -->
+            <div class="middle-row">
+                <!-- SECTION 2: LIVE MAP -->
+                <section class="live-map-section">
+                    <h2 class="section-title">Live Guard Tracking Map</h2>
+                    <div class="map-card">
+                        <div class="map-container" id="mock-map">
+                            <!-- Mock Map Elements -->
+                            <div class="map-grid"></div>
+                            
+                            <!-- Guard 1 -->
+                            <div class="map-dot dot-blue tooltip" style="top: 30%; left: 40%;" onclick="zoomMap(this)">
+                                <span class="tooltiptext">
+                                    <strong>John Kumar</strong><br>
+                                    ID: GRD-001<br>
+                                    Building A, Floor 2<br>
+                                    Time: 14:32
+                                </span>
+                            </div>
+                            
+                            <!-- Guard 2 -->
+                            <div class="map-dot dot-green tooltip" style="top: 60%; left: 20%;" onclick="zoomMap(this)">
+                                <span class="tooltiptext">
+                                    <strong>Sarah Johnson</strong><br>
+                                    ID: GRD-002<br>
+                                    Building B, Entrance<br>
+                                    Time: 14:30
+                                </span>
+                            </div>
+
+                            <!-- Guard 3 -->
+                            <div class="map-dot dot-orange tooltip" style="top: 80%; left: 70%;" onclick="zoomMap(this)">
+                                <span class="tooltiptext">
+                                    <strong>Emma Davis</strong><br>
+                                    ID: GRD-004<br>
+                                    Office Building<br>
+                                    Time: 14:15
+                                </span>
+                            </div>
+
+                            <!-- Guard 4 (Panic) -->
+                            <div class="map-dot dot-red tooltip pulse" style="top: 20%; left: 75%;" onclick="zoomMap(this)">
+                                <span class="tooltiptext">
+                                    <strong>Mike Wilson</strong><br>
+                                    ID: GRD-003<br>
+                                    Building A, Parking<br>
+                                    Time: 14:34
+                                </span>
+                            </div>
+                            
+                            <!-- Route Line Mock -->
+                            <svg class="map-routes">
+                                <polyline points="150,200 200,100 350,150 400,300" class="route-line" />
+                            </svg>
+
+                            <!-- Checkpoint Markers -->
+                            <div class="checkpoint-marker" style="top: 20%; left: 15%;">1</div>
+                            <div class="checkpoint-marker" style="top: 40%; left: 35%;">2</div>
+                            <div class="checkpoint-marker" style="top: 70%; left: 50%;">3</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: ACTIVE ALERTS -->
+                <section class="alerts-section">
+                    <h2 class="section-title">Recent Alerts</h2>
+                    <div class="alert-list" id="alert-list">
+                        <!-- Alert 1 -->
+                        <div class="alert-item alert-red" onclick="showAlertDetails('Panic Alert - Guard John', 'Location: Building A, Floor 2. Respond immediately.')">
+                            <div class="alert-header">
+                                <div class="alert-title-group">
+                                    <span class="alert-icon">🚨</span>
+                                    <h3 class="alert-title">Panic Alert - Guard John</h3>
+                                </div>
+                                <span class="alert-badge badge-red">Unresponded</span>
+                            </div>
+                            <div class="alert-message">Location: Building A, Floor 2</div>
+                            <div class="alert-footer">
+                                <span class="alert-time">2 minutes ago</span>
+                                <button class="alert-btn btn-red">RESPOND</button>
+                            </div>
+                        </div>
+
+                        <!-- Alert 2 -->
+                        <div class="alert-item alert-orange" onclick="showAlertDetails('Checkpoint Missed - Guard Sarah', 'Checkpoint 5 not scanned on Route B.')">
+                            <div class="alert-header">
+                                <div class="alert-title-group">
+                                    <span class="alert-icon">⚠️</span>
+                                    <h3 class="alert-title">Checkpoint Missed - Guard Sarah</h3>
+                                </div>
+                                <span class="alert-badge badge-orange">Pending</span>
+                            </div>
+                            <div class="alert-message">Checkpoint 5 not scanned</div>
+                            <div class="alert-footer">
+                                <span class="alert-time">5 minutes ago</span>
+                                <button class="alert-btn btn-orange">INVESTIGATE</button>
+                            </div>
+                        </div>
+
+                        <!-- Alert 3 -->
+                        <div class="alert-item alert-yellow" onclick="showAlertDetails('Incident Report - Guard Mike', 'Suspicious activity reported near North Gate.')">
+                            <div class="alert-header">
+                                <div class="alert-title-group">
+                                    <span class="alert-icon">📝</span>
+                                    <h3 class="alert-title">Incident Report - Guard Mike</h3>
+                                </div>
+                                <span class="alert-badge badge-yellow">Reported</span>
+                            </div>
+                            <div class="alert-message">Suspicious activity reported</div>
+                            <div class="alert-footer">
+                                <span class="alert-time">15 minutes ago</span>
+                                <button class="alert-btn btn-yellow">VIEW DETAILS</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECTION 4: LIVE GUARD LIST -->
+            <section class="guard-list-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+                    <h2 class="section-title" style="margin:0">Active Guards on Patrol</h2>
+                    <input type="text" class="search-input guard-search" placeholder="🔍 Search guards...">
+                </div>
+                <div class="table-container">
+                    <table class="guard-table">
+                        <thead>
+                            <tr>
+                                <th>Guard Name</th>
+                                <th>Guard ID</th>
+                                <th>Current Location</th>
+                                <th>Assigned Route</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                                <th>Last Update</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Guard 1 -->
+                            <tr class="guard-row" onclick="showGuardDetails('John Kumar', 'GRD-001')">
+                                <td class="guard-name-cell">
+                                    <div class="guard-avatar">JK</div>
+                                    <span>John Kumar</span>
+                                </td>
+                                <td>GRD-001</td>
+                                <td>Building A, Floor 2</td>
+                                <td>Route A</td>
+                                <td>
+                                    <div class="progress-container">
+                                        <div class="progress-text">5/8 (62%)</div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 62%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge badge-green">✓ Active</span></td>
+                                <td class="time-cell">30 seconds ago</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
+                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging John Kumar')">💬</button>
+                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('John Kumar', 'GRD-001')">📋</button>
+                                </td>
+                            </tr>
+                            <!-- Guard 2 -->
+                            <tr class="guard-row" onclick="showGuardDetails('Sarah Johnson', 'GRD-002')">
+                                <td class="guard-name-cell">
+                                    <div class="guard-avatar avatar-purple">SJ</div>
+                                    <span>Sarah Johnson</span>
+                                </td>
+                                <td>GRD-002</td>
+                                <td>Building B, Entrance</td>
+                                <td>Route B</td>
+                                <td>
+                                    <div class="progress-container">
+                                        <div class="progress-text">3/8 (37%)</div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 37%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge badge-green">✓ Active</span></td>
+                                <td class="time-cell">1 minute ago</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
+                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Sarah Johnson')">💬</button>
+                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Sarah Johnson', 'GRD-002')">📋</button>
+                                </td>
+                            </tr>
+                            <!-- Guard 3 -->
+                            <tr class="guard-row" onclick="showGuardDetails('Mike Wilson', 'GRD-003')">
+                                <td class="guard-name-cell">
+                                    <div class="guard-avatar avatar-blue">MW</div>
+                                    <span>Mike Wilson</span>
+                                </td>
+                                <td>GRD-003</td>
+                                <td>Building A, Parking</td>
+                                <td>Route A</td>
+                                <td>
+                                    <div class="progress-container">
+                                        <div class="progress-text">8/8 (100%)</div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge badge-green">✓ Active</span></td>
+                                <td class="time-cell">2 minutes ago</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
+                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Mike Wilson')">💬</button>
+                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Mike Wilson', 'GRD-003')">📋</button>
+                                </td>
+                            </tr>
+                            <!-- Guard 4 -->
+                            <tr class="guard-row" onclick="showGuardDetails('Emma Davis', 'GRD-004')">
+                                <td class="guard-name-cell">
+                                    <div class="guard-avatar avatar-orange">ED</div>
+                                    <span>Emma Davis</span>
+                                </td>
+                                <td>GRD-004</td>
+                                <td>Office Building</td>
+                                <td>Route C</td>
+                                <td>
+                                    <div class="progress-container">
+                                        <div class="progress-text">2/6 (33%)</div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 33%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge badge-orange">🟡 Break</span></td>
+                                <td class="time-cell">5 minutes ago</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
+                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Emma Davis')">💬</button>
+                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Emma Davis', 'GRD-004')">📋</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            </div><!-- /section-dashboard -->
+
+            <!-- ALERTS PAGE -->
+            <div id="section-alerts" class="page-section" style="display:none;">
+                <h2 class="section-title">🚨 Active Alerts</h2>
+                <div id="alerts-page-list" class="alert-list" style="max-height:none;"></div>
+            </div>
+
+            <!-- INCIDENTS PAGE -->
+            <div id="section-incidents" class="page-section" style="display:none;">
+                <h2 class="section-title" style="margin-bottom:16px;">📋 All Incidents</h2>
+                <div class="table-container">
+                    <table class="guard-table">
+                        <thead><tr><th>Number</th><th>Title</th><th>Type</th><th>Severity</th><th>Status</th><th>Reported</th><th>Actions</th></tr></thead>
+                        <tbody id="incidents-tbody"><tr><td colspan="7" style="text-align:center; padding:30px; color:#666;">Loading incidents...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- REPORTS PAGE -->
+            <div id="section-reports" class="page-section" style="display:none;">
+                <h2 class="section-title" style="margin-bottom:16px;">📈 Reports</h2>
+                <div id="report-content"><div style="text-align:center; padding:40px; color:#666;">Loading reports...</div></div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div id="section-settings" class="page-section" style="display:none;">
+                <h2 class="section-title" style="margin-bottom:16px;">⚙️ Settings</h2>
+                <div class="stat-card" style="flex-direction:column; align-items:flex-start; gap:16px; max-width:500px;">
+                    <div style="width:100%;">
+                        <label style="font-weight:600;">GPS Update Interval (seconds)</label>
+                        <input type="number" value="30" class="form-control" style="margin-top:8px; width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">
+                    </div>
+                    <div style="width:100%;">
+                        <label style="font-weight:600;">Alert Sound</label>
+                        <select class="form-control" style="margin-top:8px; width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">
+                            <option>Siren</option><option>Beep</option><option>Chime</option>
+                        </select>
+                    </div>
+                    <button class="logout-btn" style="background:#1976D2; border-color:#1976D2;" onclick="showToast('Settings saved!')">Save Settings</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal for details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Details</h2>
+            <p id="modalBody">Information goes here...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        System Status: <span style="color: #4CAF50; font-weight: bold;">Online</span> | Last Update: <span id="current-time">--:--</span> | Version 1.0 | <a href="/admin" style="color:#1976D2;">Admin Panel</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIRS | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --primary-dark: #115293;
+            --surface: #ffffff;
+            --background: #f4f7fa;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px auto;
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .quick-login {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .quick-btn {
+            flex: 1;
+            padding: 10px;
+            background: #f0f4f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-container">🛡️</div>
+        <h1>Welcome to PIRS</h1>
+        <p>Patrol Incident Reporting System</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="error-msg" id="errorMsg">Invalid login credentials.</div>
+
+            <button type="submit" class="btn" id="loginBtn">Secure Login</button>
+        </form>
+
+        <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+            <p style="margin-bottom: 10px; font-size: 12px;">Demo Quick Access</p>
+            <div class="quick-login">
+                <button class="quick-btn" onclick="quickLogin('admin@pirs.com', 'admin')">Admin</button>
+                <button class="quick-btn" onclick="quickLogin('sarah@pirs.com', 'sup')">Supervisor</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Redirect if already logged in
+        const currentUser = JSON.parse(localStorage.getItem('pirs_user'));
+        if (currentUser) {
+            if (currentUser.role === 'Admin') window.location.href = 'admin.html';
+            else if (currentUser.role === 'Supervisor') window.location.href = 'index.html';
+        }
+
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            await performLogin(email, password);
+        });
+
+        async function quickLogin(email, password) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+            await performLogin(email, password);
+        }
+
+        async function performLogin(email, password) {
+            const btn = document.getElementById('loginBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            btn.textContent = 'Authenticating...';
+            btn.disabled = true;
+            errorMsg.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.user) {
+                    // Restrict guard logins on web dashboard
+                    if (data.user.role === 'Guard') {
+                        errorMsg.textContent = 'Guards cannot access the web dashboard.';
+                        errorMsg.style.display = 'block';
+                        btn.textContent = 'Secure Login';
+                        btn.disabled = false;
+                        return;
+                    }
+
+                    localStorage.setItem('pirs_token', data.token);
+                    localStorage.setItem('pirs_user', JSON.stringify(data.user));
+
+                    if (data.user.role === 'Admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html'; // Supervisor dashboard
+                    }
+                } else {
+                    throw new Error('Login failed');
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = 'Connection error. Is the server running?';
+                errorMsg.style.display = 'block';
+                btn.textContent = 'Secure Login';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

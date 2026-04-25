@@ -11,6 +11,15 @@
     <!-- PDF Generation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <!-- Leaflet Map Libraries -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem('pirs_user'));
+        if (!currentUser || currentUser.role !== 'Admin') {
+            window.location.replace('login.html');
+        }
+    </script>
 </head>
 <body>
     <!-- Top Header Bar -->
@@ -29,10 +38,10 @@
                 <span class="tooltiptext">System Online</span>
             </div>
             <div class="user-profile">
-                <div class="avatar">AU</div>
+                <div class="avatar" id="adminAvatar">AU</div>
                 <span class="dropdown-icon">▼</span>
             </div>
-            <button class="logout-btn">Logout</button>
+            <button class="logout-btn" onclick="localStorage.removeItem('pirs_user'); localStorage.removeItem('pirs_token'); window.location.href='login.html'">Logout</button>
         </div>
     </header>
 
@@ -115,10 +124,10 @@
                     <div class="search-filter-group">
                         <input type="text" class="search-input" placeholder="Search by name, ID, or email">
                         <div class="filter-buttons">
-                            <button class="filter-btn active">All Users</button>
-                            <button class="filter-btn">Guards</button>
-                            <button class="filter-btn">Supervisors</button>
-                            <button class="filter-btn">Inactive</button>
+                            <button class="filter-btn active" onclick="filterUsers('All', this)">All Users</button>
+                            <button class="filter-btn" onclick="filterUsers('Guard', this)">Guards</button>
+                            <button class="filter-btn" onclick="filterUsers('Supervisor', this)">Supervisors</button>
+                            <button class="filter-btn" onclick="filterUsers('Inactive', this)">Inactive</button>
                         </div>
                     </div>
                     <div class="action-buttons">
@@ -227,74 +236,21 @@
                     <input type="text" class="search-input" placeholder="Search routes...">
                     <div class="action-buttons">
                         <div class="view-toggle">
-                            <button class="toggle-btn active">List View</button>
-                            <button class="toggle-btn">Map View</button>
+                            <button id="btn-route-list-view" class="toggle-btn active" onclick="toggleRouteView('list')">List View</button>
+                            <button id="btn-route-map-view" class="toggle-btn" onclick="toggleRouteView('map')">Map View</button>
                         </div>
-                        <button class="btn btn-orange" onclick="openModal('editRouteModal')">[+ CREATE NEW ROUTE]</button>
+                        <button class="btn btn-orange" onclick="openEditRouteModal()">[+ CREATE NEW ROUTE]</button>
                     </div>
                 </div>
 
-                <div class="route-grid">
-                    <!-- Route Card 1 -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Route A - Building Perimeter</h3>
-                            <span class="badge badge-green">✓ Active</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-detail"><span class="detail-icon">📍</span> 8 checkpoints</div>
-                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 2 hours</div>
-                            <div class="card-detail"><span class="detail-icon">👥</span> 5 guards assigned</div>
-                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: Yesterday</div>
-                        </div>
-                        <div class="card-footer">
-                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
-                            <button class="btn-text">🗺️ View Map</button>
-                            <button class="btn-text">👥 Guards</button>
-                            <button class="btn-text text-red" onclick="openConfirmModal('Route A')">🗑️ Delete</button>
-                        </div>
-                    </div>
-
-                    <!-- Route Card 2 -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Route B - Interior Patrol</h3>
-                            <span class="badge badge-green">✓ Active</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-detail"><span class="detail-icon">📍</span> 6 checkpoints</div>
-                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 1.5 hours</div>
-                            <div class="card-detail"><span class="detail-icon">👥</span> 3 guards assigned</div>
-                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: 2 days ago</div>
-                        </div>
-                        <div class="card-footer">
-                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
-                            <button class="btn-text">🗺️ View Map</button>
-                            <button class="btn-text">👥 Guards</button>
-                            <button class="btn-text text-red" onclick="openConfirmModal('Route B')">🗑️ Delete</button>
-                        </div>
-                    </div>
-
-                    <!-- Route Card 3 -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Route C - Parking Lot Patrol</h3>
-                            <span class="badge badge-gray">⊘ Inactive</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-detail"><span class="detail-icon">📍</span> 5 checkpoints</div>
-                            <div class="card-detail"><span class="detail-icon">⏱️</span> Estimated 1 hour</div>
-                            <div class="card-detail"><span class="detail-icon">👥</span> 0 guards assigned</div>
-                            <div class="card-detail"><span class="detail-icon">📅</span> Last updated: 1 week ago</div>
-                        </div>
-                        <div class="card-footer">
-                            <button class="btn-text" onclick="openModal('editRouteModal')">✏️ Edit</button>
-                            <button class="btn-text">🗺️ View Map</button>
-                            <button class="btn-text">👥 Guards</button>
-                            <button class="btn-text text-red" onclick="openConfirmModal('Route C')">🗑️ Delete</button>
-                        </div>
-                    </div>
+                <div id="route-grid-view" class="route-grid">
+                    <!-- Cards will be populated by JS -->
                 </div>
+                
+                <div id="route-map-view" class="card" style="display:none; height: 500px; padding: 0;">
+                    <div id="routes-map" style="width: 100%; height: 100%; border-radius: 8px;"></div>
+                </div>
+
             </section>
 
             <!-- TAB 3: PATROL ASSIGNMENT -->
@@ -312,50 +268,37 @@
                         <h3>New Assignment</h3>
                         <div class="form-group">
                             <label>Select Guard</label>
-                            <select class="form-control">
-                                <option>John Kumar (GRD-001) - Active</option>
-                                <option>Sarah Manager (SUP-001) - Active</option>
-                                <option>Emma Davis (GRD-004) - Break</option>
+                            <select id="assign-guard-select" class="form-control">
+                                <option>Loading guards...</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label>Select Route</label>
-                            <select class="form-control">
-                                <option>Route A - Building Perimeter (8 checkpoints, 2h)</option>
-                                <option>Route B - Interior Patrol (6 checkpoints, 1.5h)</option>
+                            <select id="assign-route-select" class="form-control">
+                                <option>Loading routes...</option>
                             </select>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Select Date</label>
-                                <input type="date" class="form-control">
+                                <input id="assign-date" type="date" class="form-control">
                             </div>
                             <div class="form-group">
                                 <label>Shift Type</label>
-                                <select class="form-control">
+                                <select id="assign-shift" class="form-control">
                                     <option>Morning</option>
                                     <option>Afternoon</option>
                                     <option>Night</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Start Time</label>
-                                <input type="time" class="form-control" value="18:00">
-                            </div>
-                            <div class="form-group">
-                                <label>End Time</label>
-                                <input type="time" class="form-control" value="22:00">
-                            </div>
-                        </div>
                         <div class="form-group">
                             <label>Special Instructions (Optional)</label>
-                            <textarea class="form-control" rows="3" placeholder="Special instructions..."></textarea>
+                            <textarea id="assign-instructions" class="form-control" rows="3" placeholder="Special instructions..."></textarea>
                         </div>
                         <div class="form-actions">
-                            <button class="btn btn-orange">ASSIGN PATROL</button>
-                            <button class="btn btn-gray">CANCEL</button>
+                            <button id="btn-assign-patrol" class="btn btn-orange" type="button">ASSIGN PATROL</button>
+                            <button class="btn btn-gray" type="button" onclick="fetchAdminData()">CANCEL</button>
                         </div>
                     </div>
 
@@ -375,33 +318,8 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>John Kumar</td>
-                                        <td>Route A</td>
-                                        <td>Mar 19, 2024</td>
-                                        <td>6:00 PM</td>
-                                        <td>10:00 PM</td>
-                                        <td><span class="badge badge-green">✓ Active</span></td>
-                                        <td class="actions-cell">
-                                            <button class="icon-btn" title="Edit">✏️</button>
-                                            <button class="icon-btn text-red" title="Cancel">❌</button>
-                                            <button class="icon-btn" title="Details">📋</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Emma Davis</td>
-                                        <td>Route B</td>
-                                        <td>Mar 19, 2024</td>
-                                        <td>2:00 PM</td>
-                                        <td>10:00 PM</td>
-                                        <td><span class="badge badge-orange">Pending</span></td>
-                                        <td class="actions-cell">
-                                            <button class="icon-btn" title="Edit">✏️</button>
-                                            <button class="icon-btn text-red" title="Cancel">❌</button>
-                                            <button class="icon-btn" title="Details">📋</button>
-                                        </td>
-                                    </tr>
+                                <tbody id="assignments-tbody">
+                                    <tr><td colspan="7" style="text-align:center;padding:20px;color:#888">⏳ Loading assignments...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -707,26 +625,27 @@
     <div id="editRouteModal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
-            <h2 class="modal-title">Edit Route</h2>
+            <h2 id="route-modal-title" class="modal-title">Edit Route</h2>
+            <input type="hidden" id="route-id" value="">
             <div class="form-group">
                 <label>Route Name</label>
-                <input id="route-name" type="text" class="form-control" value="Route A - Building Perimeter">
+                <input id="route-name" type="text" class="form-control" placeholder="e.g. Route A">
             </div>
             <div class="form-group">
-                <label>Expected Duration (Hours)</label>
-                <input id="route-duration" type="number" step="0.5" class="form-control" value="2">
+                <label>Expected Duration (Minutes)</label>
+                <input id="route-duration" type="number" class="form-control" placeholder="120">
             </div>
             <div class="form-group">
-                <label>Checkpoints List</label>
-                <textarea id="route-checkpoints" class="form-control" rows="4">1. Main Gate
-2. North Entrance
-3. Parking Level 1
-4. Generator Room
-5. South Exit</textarea>
+                <label>Description</label>
+                <input id="route-description" type="text" class="form-control" placeholder="e.g. Full perimeter check">
+            </div>
+            <div class="form-group">
+                <label>Checkpoints (Name|Lat|Lng, one per line)</label>
+                <textarea id="route-checkpoints" class="form-control" rows="4" placeholder="Main Gate|18.463|73.868"></textarea>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-gray" onclick="closeModal('editRouteModal')">Cancel</button>
-                <button class="btn btn-blue" onclick="closeModal('editRouteModal'); showToast('Route saved');">Save Changes</button>
+                <button id="btn-save-route" class="btn btn-blue">Save Changes</button>
             </div>
         </div>
     </div>

@@ -8,6 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Real Map Support -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem('pirs_user'));
+        if (!currentUser || currentUser.role !== 'Supervisor') {
+            window.location.replace('login.html');
+        }
+    </script>
 </head>
 <body>
     <!-- Top Header Bar -->
@@ -26,10 +35,10 @@
                 <span class="notification-badge">3</span>
             </div>
             <div class="user-profile">
-                <div class="avatar">SM</div>
+                <div class="avatar" id="supAvatar">SM</div>
                 <span class="dropdown-icon">▼</span>
             </div>
-            <button class="logout-btn">Logout</button>
+            <button class="logout-btn" onclick="localStorage.removeItem('pirs_user'); localStorage.removeItem('pirs_token'); window.location.href='login.html'">Logout</button>
         </div>
     </header>
 
@@ -252,112 +261,21 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Guard 1 -->
-                            <tr class="guard-row" onclick="showGuardDetails('John Kumar', 'GRD-001')">
-                                <td class="guard-name-cell">
-                                    <div class="guard-avatar">JK</div>
-                                    <span>John Kumar</span>
-                                </td>
-                                <td>GRD-001</td>
-                                <td>Building A, Floor 2</td>
-                                <td>Route A</td>
-                                <td>
-                                    <div class="progress-container">
-                                        <div class="progress-text">5/8 (62%)</div>
-                                        <div class="progress-bar-bg">
-                                            <div class="progress-bar-fill" style="width: 62%;"></div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="status-badge badge-green">✓ Active</span></td>
-                                <td class="time-cell">30 seconds ago</td>
-                                <td class="actions-cell">
-                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
-                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging John Kumar')">💬</button>
-                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('John Kumar', 'GRD-001')">📋</button>
-                                </td>
-                            </tr>
-                            <!-- Guard 2 -->
-                            <tr class="guard-row" onclick="showGuardDetails('Sarah Johnson', 'GRD-002')">
-                                <td class="guard-name-cell">
-                                    <div class="guard-avatar avatar-purple">SJ</div>
-                                    <span>Sarah Johnson</span>
-                                </td>
-                                <td>GRD-002</td>
-                                <td>Building B, Entrance</td>
-                                <td>Route B</td>
-                                <td>
-                                    <div class="progress-container">
-                                        <div class="progress-text">3/8 (37%)</div>
-                                        <div class="progress-bar-bg">
-                                            <div class="progress-bar-fill" style="width: 37%;"></div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="status-badge badge-green">✓ Active</span></td>
-                                <td class="time-cell">1 minute ago</td>
-                                <td class="actions-cell">
-                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
-                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Sarah Johnson')">💬</button>
-                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Sarah Johnson', 'GRD-002')">📋</button>
-                                </td>
-                            </tr>
-                            <!-- Guard 3 -->
-                            <tr class="guard-row" onclick="showGuardDetails('Mike Wilson', 'GRD-003')">
-                                <td class="guard-name-cell">
-                                    <div class="guard-avatar avatar-blue">MW</div>
-                                    <span>Mike Wilson</span>
-                                </td>
-                                <td>GRD-003</td>
-                                <td>Building A, Parking</td>
-                                <td>Route A</td>
-                                <td>
-                                    <div class="progress-container">
-                                        <div class="progress-text">8/8 (100%)</div>
-                                        <div class="progress-bar-bg">
-                                            <div class="progress-bar-fill" style="width: 100%;"></div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="status-badge badge-green">✓ Active</span></td>
-                                <td class="time-cell">2 minutes ago</td>
-                                <td class="actions-cell">
-                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
-                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Mike Wilson')">💬</button>
-                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Mike Wilson', 'GRD-003')">📋</button>
-                                </td>
-                            </tr>
-                            <!-- Guard 4 -->
-                            <tr class="guard-row" onclick="showGuardDetails('Emma Davis', 'GRD-004')">
-                                <td class="guard-name-cell">
-                                    <div class="guard-avatar avatar-orange">ED</div>
-                                    <span>Emma Davis</span>
-                                </td>
-                                <td>GRD-004</td>
-                                <td>Office Building</td>
-                                <td>Route C</td>
-                                <td>
-                                    <div class="progress-container">
-                                        <div class="progress-text">2/6 (33%)</div>
-                                        <div class="progress-bar-bg">
-                                            <div class="progress-bar-fill" style="width: 33%;"></div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="status-badge badge-orange">🟡 Break</span></td>
-                                <td class="time-cell">5 minutes ago</td>
-                                <td class="actions-cell">
-                                    <button class="action-btn" title="View Location" onclick="event.stopPropagation(); zoomMap(null)">📍</button>
-                                    <button class="action-btn" title="Message" onclick="event.stopPropagation(); alert('Messaging Emma Davis')">💬</button>
-                                    <button class="action-btn" title="Details" onclick="event.stopPropagation(); showGuardDetails('Emma Davis', 'GRD-004')">📋</button>
-                                </td>
-                            </tr>
+                            <tr><td colspan="8" style="text-align:center; padding:30px; color:#888;">⏳ Loading guard data from server...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
             </div><!-- /section-dashboard -->
+
+            <!-- LIVE MAP PAGE -->
+            <div id="section-livemap" class="page-section" style="display:none;">
+                <h2 class="section-title" style="margin-bottom:16px;">🗺️ Full Screen Live Tracking</h2>
+                <div style="height: 70vh; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <div id="full-live-map" style="height: 100%; width: 100%;"></div>
+                </div>
+            </div>
 
             <!-- ALERTS PAGE -->
             <div id="section-alerts" class="page-section" style="display:none;">
@@ -378,8 +296,19 @@
 
             <!-- REPORTS PAGE -->
             <div id="section-reports" class="page-section" style="display:none;">
-                <h2 class="section-title" style="margin-bottom:16px;">📈 Reports</h2>
-                <div id="report-content"><div style="text-align:center; padding:40px; color:#666;">Loading reports...</div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                    <h2 class="section-title" style="margin:0;">📈 Reports</h2>
+                    <button class="alert-btn" style="background:#4CAF50" onclick="generateReport()">📄 Generate Shift Report</button>
+                </div>
+                <div id="report-content">
+                    <div class="table-container" style="display:none;" id="report-table-container">
+                        <table class="guard-table">
+                            <thead><tr><th>Report Date</th><th>Guards</th><th>Checkpoints</th><th>Incidents</th><th>Action</th></tr></thead>
+                            <tbody id="report-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div id="report-loading" style="text-align:center; padding:40px; color:#666;">Click "Generate Shift Report" to compile data...</div>
+                </div>
             </div>
 
             <!-- SETTINGS PAGE -->
@@ -417,6 +346,7 @@
         System Status: <span style="color: #4CAF50; font-weight: bold;">Online</span> | Last Update: <span id="current-time">--:--</span> | Version 1.0 | <a href="/admin" style="color:#1976D2;">Admin Panel</a>
     </footer>
 
+    <script src="/socket.io/socket.io.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

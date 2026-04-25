@@ -1,0 +1,339 @@
+{
+  "users": [
+    {
+      "id": "usr-admin-01",
+      "name": "Rahul Sharma",
+      "email": "admin@pirs.com",
+      "role": "Admin",
+      "employeeId": "ADM-001",
+      "status": "Active",
+      "createdAt": "2026-01-15T21:28:35.429Z"
+    },
+    {
+      "id": "usr-sup-01",
+      "name": "Sarah Manager",
+      "email": "sarah@pirs.com",
+      "role": "Supervisor",
+      "employeeId": "SUP-001",
+      "status": "Active",
+      "createdAt": "2026-01-25T21:28:35.429Z"
+    },
+    {
+      "id": "usr-grd-01",
+      "name": "John Kumar",
+      "email": "john.kumar@pirs.com",
+      "role": "Guard",
+      "employeeId": "GRD-001",
+      "status": "Active",
+      "createdAt": "2026-02-04T21:28:35.429Z"
+    },
+    {
+      "id": "usr-grd-02",
+      "name": "Sarah Johnson",
+      "email": "sarah.j@pirs.com",
+      "role": "Guard",
+      "employeeId": "GRD-002",
+      "status": "Active",
+      "createdAt": "2026-02-09T21:28:35.429Z"
+    },
+    {
+      "id": "usr-grd-03",
+      "name": "Mike Wilson",
+      "email": "mike.w@pirs.com",
+      "role": "Guard",
+      "employeeId": "GRD-003",
+      "status": "Active",
+      "createdAt": "2026-02-14T21:28:35.429Z"
+    },
+    {
+      "id": "malqgusdj",
+      "name": "Demo User",
+      "email": "atharvbhavsar99@gmail.com",
+      "role": "Guard",
+      "status": "Active",
+      "createdAt": "2026-04-25T21:33:04.000Z"
+    }
+  ],
+  "routes": [
+    {
+      "id": "rte-001",
+      "name": "Route A - VIT Campus Perimeter",
+      "description": "Full perimeter patrol around VIT Pune",
+      "totalCheckpoints": 2,
+      "estimatedDuration": 120,
+      "status": "Active"
+    },
+    {
+      "id": "rte-002",
+      "name": "Route B - Bibwewadi & Sukhsagar",
+      "description": "Main lobby, Upper Indira Nagar, Sukhsagar Nagar",
+      "totalCheckpoints": 3,
+      "estimatedDuration": 90,
+      "status": "Active"
+    },
+    {
+      "id": "rte-003",
+      "name": "Route C - Swargate & Saras Baug",
+      "description": "Swargate Bus Stand, Saras Baug, Bhapkar Petrol Pump",
+      "totalCheckpoints": 3,
+      "estimatedDuration": 60,
+      "status": "Active"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "name": "VIT Main Gate",
+      "qrCode": "QR-CP-001",
+      "routeId": "rte-001",
+      "latitude": 18.4636,
+      "longitude": 73.8682
+    },
+    {
+      "id": "cp2",
+      "name": "VIT Library",
+      "qrCode": "QR-CP-002",
+      "routeId": "rte-001",
+      "latitude": 18.464,
+      "longitude": 73.868
+    },
+    {
+      "id": "cp3",
+      "name": "Bibwewadi Parking",
+      "qrCode": "QR-CP-002",
+      "routeId": "rte-002",
+      "latitude": 18.465,
+      "longitude": 73.867
+    },
+    {
+      "id": "cp4",
+      "name": "Upper Indira Nagar",
+      "qrCode": "QR-CP-004",
+      "routeId": "rte-002",
+      "latitude": 18.4716,
+      "longitude": 73.8647
+    },
+    {
+      "id": "cp5",
+      "name": "Sukhsagar Nagar",
+      "qrCode": "QR-CP-005",
+      "routeId": "rte-002",
+      "latitude": 18.4552,
+      "longitude": 73.8687
+    },
+    {
+      "id": "cp6",
+      "name": "Chintamani Nagar",
+      "qrCode": "QR-CP-006",
+      "routeId": "rte-002",
+      "latitude": 18.461,
+      "longitude": 73.866
+    },
+    {
+      "id": "cp7",
+      "name": "Bhapkar Petrol Pump",
+      "qrCode": "QR-CP-007",
+      "routeId": "rte-003",
+      "latitude": 18.4787,
+      "longitude": 73.8569
+    },
+    {
+      "id": "cp8",
+      "name": "Swargate",
+      "qrCode": "QR-CP-008",
+      "routeId": "rte-003",
+      "latitude": 18.4996,
+      "longitude": 73.8586
+    },
+    {
+      "id": "cp9",
+      "name": "Saras Baug",
+      "qrCode": "QR-CP-009",
+      "routeId": "rte-003",
+      "latitude": 18.4988,
+      "longitude": 73.8546
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asgn-01",
+      "guardId": "usr-grd-01",
+      "routeId": "rte-001",
+      "guardName": "John Kumar",
+      "routeName": "Route A - VIT Campus Perimeter",
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "status": "Active",
+      "assignedDate": "2026-04-25T21:28:35.429Z"
+    },
+    {
+      "id": "asgn-02",
+      "guardId": "usr-grd-02",
+      "routeId": "rte-002",
+      "guardName": "Sarah Johnson",
+      "routeName": "Route B - Bibwewadi & Sukhsagar",
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "status": "Active",
+      "assignedDate": "2026-04-25T21:28:35.429Z"
+    }
+  ],
+  "patrols": [
+    {
+      "id": "aszzccr3l",
+      "guardId": "usr-grd-02",
+      "guardName": "Sarah Johnson",
+      "routeId": "rte-001",
+      "status": "Completed",
+      "startTime": "2026-04-25T21:29:23.174Z",
+      "checkpointsCompleted": [
+        "exp://10.215.242.244:8081"
+      ]
+    }
+  ],
+  "incidents": [],
+  "alerts": [
+    {
+      "id": "8hj0r1qrk",
+      "alertType": "Panic",
+      "message": "🚨 Panic Alert — Sarah Johnson",
+      "guardId": "usr-grd-02",
+      "guardName": "Sarah Johnson",
+      "location": {
+        "latitude": 18.4560816,
+        "longitude": 73.8680231
+      },
+      "locationAddress": "Shop No.3, Pune",
+      "timestamp": "2026-04-25T21:29:58.199Z",
+      "status": "Active",
+      "priority": "Critical",
+      "createdAt": "2026-04-25T21:29:56.222Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "nb6vv3hah",
+      "timestamp": "2026-04-25T21:39:36.789Z",
+      "user": "Sarah Manager",
+      "action": "Login",
+      "details": "Supervisor authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "yw1lhh315",
+      "timestamp": "2026-04-25T21:39:23.542Z",
+      "user": "Rahul Sharma",
+      "action": "Login",
+      "details": "Admin authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "nan8tkedk",
+      "timestamp": "2026-04-25T21:38:44.929Z",
+      "user": "Sarah Manager",
+      "action": "Login",
+      "details": "Supervisor authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "6nv3k2drm",
+      "timestamp": "2026-04-25T21:38:25.382Z",
+      "user": "Rahul Sharma",
+      "action": "Login",
+      "details": "Admin authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "7bdwyr5by",
+      "timestamp": "2026-04-25T21:36:58.672Z",
+      "user": "Rahul Sharma",
+      "action": "Login",
+      "details": "Admin authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "9sieddknn",
+      "timestamp": "2026-04-25T21:33:04.000Z",
+      "user": "Demo User",
+      "action": "Login",
+      "details": "Guard authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "mixhtiju3",
+      "timestamp": "2026-04-25T21:32:51.970Z",
+      "user": "Sarah Manager",
+      "action": "Login",
+      "details": "Supervisor authenticated",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "cunzutg7a",
+      "timestamp": "2026-04-25T21:30:07.863Z",
+      "user": "Supervisor",
+      "action": "Ping Guard",
+      "details": "Triggered alarm for usr-grd-02",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "pupe4ganm",
+      "timestamp": "2026-04-25T21:29:56.222Z",
+      "user": "Sarah Johnson",
+      "action": "Panic Triggered",
+      "details": "Emergency SOS signal sent",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "wfunnp3hh",
+      "timestamp": "2026-04-25T21:29:30.077Z",
+      "user": "usr-grd-02",
+      "action": "Scan Checkpoint",
+      "details": "Verified point: exp://10.215.242.244:8081",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "4hnj935fc",
+      "timestamp": "2026-04-25T21:29:23.174Z",
+      "user": "Sarah Johnson",
+      "action": "Start Patrol",
+      "details": "Patrol started for route rte-001",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    },
+    {
+      "id": "log-0",
+      "timestamp": "2026-04-25T20:28:35.429Z",
+      "user": "System",
+      "action": "Initialize",
+      "details": "Database initialized",
+      "ip": "127.0.0.1",
+      "status": "Success"
+    }
+  ],
+  "locations": {
+    "usr-grd-02": {
+      "guardId": "usr-grd-02",
+      "guardName": "Sarah Johnson",
+      "latitude": 18.4560729,
+      "longitude": 73.868086,
+      "locationAddress": "Shop No.3, Pune",
+      "accuracy": 16.65999984741211,
+      "timestamp": "2026-04-25T21:32:10.407Z",
+      "location": {
+        "latitude": 18.4560729,
+        "longitude": 73.868086
+      },
+      "lastLocationUpdate": "2026-04-25T21:32:08.448Z"
+    }
+  }
+}
